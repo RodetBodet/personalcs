@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lane Lords</title>
+<meta name="claude:search" content="Lane Lords is a real-time lane-battle card game played in the browser against a computer opponent. You spend regenerating mana to deploy knights, archers, mages, drakes and spells across a river arena to knock down the enemy's towers. It looks like a hand-drawn tabletop battlefield in a dark wooden frame, in the genre of tower-rush strategy games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="crowns enemy"><span class="who">Rival</span><span id="crownE" class="crown-row"></span></div>
+    <div id="clock"><span id="clockLabel">Time left</span><span id="timer">3:00</span></div>
+    <div class="crowns player"><span class="who">You</span><span id="crownP" class="crown-row"></span></div>
+    <div class="tools">
+      <button id="btnPause" class="icon-btn" aria-label="Pause">II</button>
+      <button id="btnMute" class="icon-btn" aria-label="Sound on or off">♪</button>
+    </div>
+  </header>
+
+  <main id="arenaWrap">
+    <canvas id="arena" aria-label="Battle arena"></canvas>
+    <div id="banner" aria-live="polite"></div>
+    <div id="hint"></div>
+  </main>
+
+  <footer id="hud">
+    <div id="handRow">
+      <div id="next"></div>
+      <div id="hand"></div>
+    </div>
+    <div id="manaBar"><div id="manaFill"></div><div id="manaTicks"></div><span id="manaNum">5</span></div>
+  </footer>
+
+  <section id="menu" class="overlay">
+    <div class="panel">
+      <canvas id="menuArt" width="420" height="170" aria-hidden="true"></canvas>
+      <h1>Lane Lords</h1>
+      <p class="sub">Deploy your army, cross the river, topple the keep.</p>
+      <p class="trophies">Trophies <b id="trophyNum">0</b></p>
+      <div class="diffs">
+        <button data-diff="easy">Easy</button>
+        <button data-diff="normal" class="primary">Battle</button>
+        <button data-diff="hard">Hard</button>
+      </div>
+      <h2>Your deck</h2>
+      <div id="deckView"></div>
+      <details>
+        <summary>How to play</summary>
+        <ul>
+          <li>Drag a card onto your half of the arena (or tap a card, then tap the arena).</li>
+          <li>Mana refills over time, twice as fast in the last minute.</li>
+          <li>Destroy a side tower for one crown and to unlock deploying in that lane. Destroy the keep for an instant win.</li>
+          <li>Most crowns after 3 minutes wins. If tied, overtime: next tower wins.</li>
+          <li>Keyboard: 1–4 picks a card, Esc cancels, P pauses.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="pauseOv" class="overlay hidden">
+    <div class="panel small">
+      <h1>Paused</h1>
+      <div class="diffs"><button id="btnResume" class="primary">Resume</button><button id="btnQuit">Quit</button></div>
+    </div>
+  </section>
+
+  <section id="result" class="overlay hidden">
+    <div class="panel small">
+      <h1 id="resTitle">Victory</h1>
+      <div id="resCrowns"></div>
+      <p id="resTrophy"></p>
+      <div class="diffs"><button id="btnAgain" class="primary">Play again</button><button id="btnMenu">Menu</button></div>
+    </div>
+  </section>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
